@@ -8,7 +8,7 @@ def main():
         print(f"Loaded existing account for {account.account_holder}")
     else:
         name = input("Enter account holder name: ")
-    account = Account(name)
+        account = Account(name)
 
     while True:
         print("\nChoose an option:")
