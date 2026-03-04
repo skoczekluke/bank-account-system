@@ -2,7 +2,12 @@ from account import Account
 
 def main():
     print("=== Bank Account Management System ===")
-    name = input("Enter account holder name: ")
+    account = Account.load_from_file()
+
+    if account:
+        print(f"Loaded existing account for {account.account_holder}")
+    else:
+        name = input("Enter account holder name: ")
     account = Account(name)
 
     while True:
@@ -20,11 +25,13 @@ def main():
                 amount = float(input("Enter deposit amount: "))
                 account.deposit(amount)
                 print("Deposit successful.")
+                account.save_to_file()
 
             elif choice == "2":
                 amount = float(input("Enter withdrawal amount: "))
                 account.withdraw(amount)
                 print("Withdrawal successful.")
+                account.save_to_file()
 
             elif choice == "3":
                 print(f"Current Balance: £{account.get_balance():.2f}")
@@ -39,6 +46,7 @@ def main():
 
             elif choice == "5":
                 print("Exiting System.")
+                account.save_to_file()
                 break
 
             else:
