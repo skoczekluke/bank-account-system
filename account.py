@@ -1,4 +1,6 @@
 import datetime
+import json
+import os
 
 class Account:
     def __init__(self, account_holder):
@@ -36,3 +38,28 @@ class Account:
             "timestamp": datetime.datetime.now().isoformat()
         }
         self.transactions.append(transaction)
+
+    def save_to_file(self):
+        data = {
+            "account_holder": self.account_holder,
+            "balance": self.balance,
+            "transactions": self.transactions
+        }
+
+        with open(data/accounts.json", "w") as f:
+            json.dump(data, f, indent=4)
+
+    @classmethod
+    def load_from_file(cls):
+        if not os.path.exists("data/accounts.json"):
+            return None
+
+        with open("data/accounts.json", "r") as f:
+            try:
+                data = json.load(f)
+            except json.JSONDecodeError:
+                return None
+        account = cls(data["account_holder"])
+        account.balance = data["balance"]
+        account.transactions = data["transactions"]
+        return account
