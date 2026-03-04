@@ -46,7 +46,7 @@ class Account:
             "transactions": self.transactions
         }
 
-        with open(data/accounts.json", "w") as f:
+        with open("data/accounts.json", "w") as f:
             json.dump(data, f, indent=4)
 
     @classmethod
