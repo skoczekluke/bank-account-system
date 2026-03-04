@@ -1,0 +1,11 @@
+{
+    "account_holder": "Example User",
+    "balance": 200.00,
+    "transactions": [
+        {
+            "type": "DEPOSIT",
+            "amount": 200.00,
+            "timestamp": "2026-03-04T12:00:00"
+        }
+    ]
+}
